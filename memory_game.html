@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .col {
+        height: 100px;
+        width: 10%;
+        margin: 10px;
+        text-align: center;
+        align-content: center;
+        font-size: 4rem;
+        font-style: italic;
+        color: aliceblue;
+        background-color: gray;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: row;
+
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="col" onclick="myfunction(this)">1</div>
+        <div class="col" onclick="myfunction(this)">2</div>
+        <div class="col" onclick="myfunction(this)">3</div>
+        <div class="col" onclick="myfunction(this)">4</div>
+        <div class="col" onclick="myfunction(this)">5</div>
+        <div class="col" onclick="myfunction(this)">6</div>
+        <div class="col" onclick="myfunction(this)">7</div>
+        <div class="col" onclick="myfunction(this)">8</div>
+        <div class="col" onclick="myfunction(this)">9</div>
+        <div class="col" onclick="myfunction(this)">10</div>
+
+    </div>
+
+    <script>
+
+        let allColors = ["red", "red", "green", "green", "purple", "purple", "pink", "pink", "brown", "brown"];
+        let colorfive = [];
+        let Numrand = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+
+        for (let i = 0; i < 10; i++) {
+
+            let oneColor = Math.floor(Math.random() * Numrand.length);
+
+            colorfive[i] = Numrand[oneColor];
+
+            Numrand.splice(oneColor, 1);
+
+        }
+
+        for (let j = 0; j < 10; j++) {
+
+            let hg = colorfive[j];
+
+            // document.getElementsByClassName("col")[j].style.backgroundColor = allColors[hg];
+
+            document.getElementsByClassName("col")[j].dataset.color = allColors[hg];
+
+            // console.log(allColors[hg]);
+
+        }
+
+
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false;
+        let number = 0;
+        let try1 = 0;
+
+
+        function myfunction(ev) {
+
+
+            if (lockBoard) {
+                return;
+            }
+
+            if (ev === firstCard) {
+                return;
+            }
+            ev.style.backgroundColor = ev.dataset.color;
+            //ev.style.backgroundColor = ev.dataset.color;
+
+
+            if (firstCard == null) {
+                firstCard = ev;
+                return;
+            }
+            secondCard = ev;
+
+            if (firstCard.dataset.color == secondCard.dataset.color) {
+                number++
+                firstCard = null;
+                secondCard = null;
+
+            } else {
+                lockBoard = true;
+
+                setTimeout(function () {
+                    firstCard.style.backgroundColor = "gray";
+                    secondCard.style.backgroundColor = "gray";
+                    firstCard = null;
+                    secondCard = null;
+                    lockBoard = false;
+                }, 1000)
+                try1++;
+            
+            }
+
+            if (number == 5) {
+                alert(`"You win and your trying is : ${try1}"`)
+                return;
+            }
+
+        }
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
